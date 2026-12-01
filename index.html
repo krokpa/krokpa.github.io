@@ -1,903 +1,328 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr" class="no-js" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Portfolio de Krokpa Yves Roland</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krokpa Yao Yves-Roland — Développeur Full Stack & Entrepreneur Tech</title>
+  <meta name="description" content="Krokpa Yao Yves-Roland, développeur Full Stack à Abidjan. Laravel, Flutter, APIs et plateformes SaaS : du besoin métier à la mise en production.">
+  <meta name="keywords" content="développeur full stack, Laravel, PHP, Flutter, API REST, SaaS, Abidjan, Côte d'Ivoire, freelance, full stack developer">
+  <meta name="author" content="Krokpa Yao Yves-Roland">
+  <meta name="theme-color" content="#050b1f">
+  <link rel="canonical" href="https://krokpa.github.io/">
+  <link rel="alternate" hreflang="fr" href="https://krokpa.github.io/">
+  <link rel="alternate" hreflang="en" href="https://krokpa.github.io/">
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Krokpa Yao Yves-Roland">
+  <meta property="og:title" content="Krokpa Yao Yves-Roland — Développeur Full Stack">
+  <meta property="og:description" content="Du besoin métier à la mise en production : Laravel, Flutter, APIs et plateformes SaaS.">
+  <meta property="og:url" content="https://krokpa.github.io/">
+  <meta property="og:image" content="https://krokpa.github.io/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Krokpa Yao Yves-Roland — Full Stack Developer">
+  <meta name="twitter:description" content="From business need to production: Laravel, Flutter, APIs and SaaS platforms.">
+  <meta name="twitter:image" content="https://krokpa.github.io/assets/img/og.jpg">
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
+  <!-- Thème appliqué avant le premier rendu (évite le flash) -->
+  <script>
+    (function () {
+      var r = document.documentElement; r.className = r.className.replace("no-js", "js");
+      var t = null; try { t = localStorage.getItem("ky-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      r.setAttribute("data-theme", t);
+    })();
+  </script>
 
-  <!-- =======================================================
-  * Template Name: iPortfolio
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Krokpa Yao Yves-Roland",
+    "jobTitle": "Full Stack Developer",
+    "url": "https://krokpa.github.io/",
+    "email": "mailto:krokpadev@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Abidjan", "addressCountry": "CI" },
+    "worksFor": { "@type": "Organization", "name": "Locatys Sarl" },
+    "knowsAbout": ["Laravel", "PHP", "Flutter", "Software architecture", "REST API", "SaaS", "Mobile Money"],
+    "sameAs": ["https://www.linkedin.com/in/krokpa-yao-yves-roland-b692ba141/"]
+  }
+  </script>
 </head>
 
-<body class="index-page">
+<body>
+  <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
 
-  <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
-
-    <div class="profile-img">
-      <img src="assets/img/pro.png" style="width: 120px;height: 120px;border-radius: 50%;" alt="" class="img-fluid rounded-circle">
+  <!-- Chargement -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__curtain"></div>
+    <div class="loader__inner">
+      <img class="loader__logo" src="assets/img/logo.svg" alt="">
+      <h1 class="loader__name"><span class="mask"><span>Krokpa Yao</span></span><span class="mask"><span class="accent">Yves-Roland</span></span></h1>
+      <p class="loader__role" data-i18n="loader.role">Développeur Full Stack</p>
     </div>
+    <span class="loader__count">000</span>
+    <span class="loader__bar"></span>
+  </div>
 
-    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
-      <!-- Uncomment the line below if you also wish to use an image logo -->
-      <!-- <img src="assets/img/logo.png" alt=""> -->
-      <h1 class="sitename">Krokpa Yves Roland</h1>
-    </a>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
 
-    <div class="social-links text-center">
-        <a href="https://www.linkedin.com/in/krokpa-yao-yves-roland-b692ba141/" class="linkedin"><i class="bi bi-linkedin"></i></a>
-        <a href="https://www.facebook.com/yves.krokpa.7" class="facebook"><i class="bi bi-facebook"></i></a>
-        <a href="https://www.instagram.com/yves_i_am/" class="instagram"><i class="bi bi-instagram"></i></a>
-        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-        <a href="#" class="google-plus"><i class="bi bi-skype"></i></a>
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="#accueil" aria-label="Krokpa Yao Yves-Roland"><img src="assets/img/logo.svg" alt=""><span>Krokpa Yao<br>Yves-Roland</span></a>
+      <nav class="nav__links" aria-label="Navigation principale">
+        <a href="#accueil" data-i18n="n.home">Accueil</a>
+        <a href="#apropos" data-i18n="n.about">À propos</a>
+        <a href="#projets" data-i18n="n.projects">Projets</a>
+        <a href="#competences" data-i18n="n.skills">Compétences</a>
+        <a href="#experience" data-i18n="n.exp">Expérience</a>
+        <a href="#processus" data-i18n="n.process">Processus</a>
+        <a href="#contact" data-i18n="n.contact">Contact</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="tool lang-btn" type="button" data-i18n-attr="aria-label:n.lang" aria-label="Changer de langue"><b>FR</b> / EN</button>
+        <button class="tool theme-btn" type="button" data-i18n-attr="aria-label:n.theme" aria-label="Changer de thème" aria-pressed="false">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="btn btn--ghost btn--sm nav__cv" href="assets/cv/CV-Krokpa-Yves-Roland.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span data-i18n="n.cv">Télécharger mon CV</span></a>
+        <button class="burger menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-i18n-attr="aria-label:n.menu" aria-label="Menu"><span class="burger__icon" aria-hidden="true"><i></i></span></button>
+      </div>
     </div>
-
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Accueil</a></li>
-        <li><a href="#about"><i class="bi bi-person navicon"></i> A propos</a></li>
-        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> CV</a></li>
-        <li><a href="#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
-        <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>
-        <!-- <li class="dropdown"><a href="#"><i class="bi bi-menu-button navicon"></i> <span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-          <ul>
-            <li><a href="#">Dropdown 1</a></li>
-            <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-              <ul>
-                <li><a href="#">Deep Dropdown 1</a></li>
-                <li><a href="#">Deep Dropdown 2</a></li>
-                <li><a href="#">Deep Dropdown 3</a></li>
-                <li><a href="#">Deep Dropdown 4</a></li>
-                <li><a href="#">Deep Dropdown 5</a></li>
-              </ul>
-            </li>
-            <li><a href="#">Dropdown 2</a></li>
-            <li><a href="#">Dropdown 3</a></li>
-            <li><a href="#">Dropdown 4</a></li>
-          </ul>
-        </li> -->
-        <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
-      </ul>
-    </nav>
-
   </header>
 
-  <main class="main">
+  <nav class="menu" id="menu" aria-label="Menu">
+    <ul class="menu__list">
+      <li><a class="menu__link" href="#accueil"><small>01</small><span data-i18n="n.home">Accueil</span></a></li>
+      <li><a class="menu__link" href="#apropos"><small>02</small><span data-i18n="n.about">À propos</span></a></li>
+      <li><a class="menu__link" href="#projets"><small>03</small><span data-i18n="n.projects">Projets</span></a></li>
+      <li><a class="menu__link" href="#competences"><small>04</small><span data-i18n="n.skills">Compétences</span></a></li>
+      <li><a class="menu__link" href="#experience"><small>05</small><span data-i18n="n.exp">Expérience</span></a></li>
+      <li><a class="menu__link" href="#processus"><small>06</small><span data-i18n="n.process">Processus</span></a></li>
+      <li><a class="menu__link" href="#contact"><small>07</small><span data-i18n="n.contact">Contact</span></a></li>
+    </ul>
+    <div class="menu__foot">
+      <a href="mailto:krokpadev@gmail.com">krokpadev@gmail.com</a>
+      <a href="https://www.linkedin.com/in/krokpa-yao-yves-roland-b692ba141/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="assets/cv/CV-Krokpa-Yves-Roland.pdf" target="_blank" rel="noopener" data-i18n="n.cv">Télécharger mon CV</a>
+    </div>
+  </nav>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
+  <main id="contenu">
 
-      <!-- <img src="assets/img/hero-bg.jpg" alt="" data-aos="fade-in" class=""> -->
-      <!-- <img src="assets/img/yves3.jpg" alt="" data-aos="fade-in" class=""> -->
-      <img src="assets/img/bg.png" alt="" data-aos="fade-in" class="">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <h2>Krokpa Yves Roland</h2>
-        <p>Je suis <span class="typed" data-typed-items=" Développeur, UI/UX Designer, Freelanceur, Formateur">Dévéloppeur</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>A propos</h2>
-        <p>
-            Développeur passionné par les technologies modernes, je suis spécialisé en développement web et mobile avec une expertise dans l'utilisation des frameworks PHP Laravel et Flutter. Doté d'un sens aigu de l'organisation et d'une grande rigueur, je suis animé par le désir constant d'apprendre et de repousser mes limites pour offrir des solutions innovantes et performantes.
-        </p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 justify-content-center">
-          <div class="col-lg-4">
-            <img src="assets/img/yves2.jpg" class="img-fluid" alt="">
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="accueil" aria-label="Accueil">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="badge"><i></i><span data-i18n="h.badge">Disponible pour de nouveaux projets</span></p>
+          <h2 class="hero__title">
+            <span class="mask"><span class="hero__hello" data-i18n="h.hello">Bonjour, je suis</span></span>
+            <span class="mask"><span class="hero__name">Krokpa Yao Yves-Roland</span></span>
+          </h2>
+          <p class="hero__role" data-i18n="h.role">Développeur Full Stack & Entrepreneur Tech</p>
+          <p class="hero__lead" data-i18n="h.lead">Je conçois et développe des solutions numériques innovantes avec PHP Laravel, Flutter et les technologies modernes, pour transformer vos idées en produits performants.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary magnet" href="#projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg><span data-i18n="h.cta1">Découvrir mes projets</span></a>
+            <a class="btn btn--ghost magnet" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="h.cta2">Me contacter</span></a>
           </div>
-          <div class="col-lg-8 content">
-            <h2> Déveloper FullStack &amp; UI/UX Designer.</h2>
-            <p class="fst-italic py-3">
-              Je suis actuelement employé en tant que lead dev chez Locatys Sarl ou j'exerce depuis maintenant 6 ans.
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Date de naissance:</strong> <span>15 Avril 1994</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>site web:</strong> <span><a href="https://krokpa.github.io">krokpa.github.io</a></span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Numéro mobile:</strong> <span>+225 0787866243</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Résidence:</strong> <span>Angré, Abidjan, Côte d'Ivoire</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>30</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Diplome:</strong> <span>Ingénieur en informatique</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>krokpadev@gmail.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Disponible</span></li>
-                </ul>
-              </div>
-            </div>
-            <!-- <p class="py-3">
-              Officiis eligendi itaque labore et dolorum mollitia officiis optio vero. Quisquam sunt adipisci omnis et ut. Nulla accusantium dolor incidunt officia tempore. Et eius omnis.
-              Cupiditate ut dicta maxime officiis quidem quia. Sed et consectetur qui quia repellendus itaque neque.
-            </p> -->
+          <div class="tech-row" aria-label="Laravel, Flutter, PHP, MySQL, Firebase, React">
+            <i class="tech-ico" style="--i:url(/assets/img/tech/laravel.svg);--c:#ff2d20" title="Laravel"></i>
+            <i class="tech-ico" style="--i:url(/assets/img/tech/flutter.svg);--c:#47c5fb" title="Flutter"></i>
+            <i class="tech-ico" style="--i:url(/assets/img/tech/php.svg);--c:#8892bf" title="PHP"></i>
+            <i class="tech-ico" style="--i:url(/assets/img/tech/mysql.svg);--c:#4aa0d5" title="MySQL"></i>
+            <i class="tech-ico" style="--i:url(/assets/img/tech/firebase.svg);--c:#ffca28" title="Firebase"></i>
+            <i class="tech-ico" style="--i:url(/assets/img/tech/react.svg);--c:#61dafb" title="React"></i>
           </div>
         </div>
 
-      </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Stats Section -->
-    <section id="stats" class="stats section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-emoji-smile"></i>
-              <span data-purecounter-start="0" data-purecounter-end="60" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Clients satisfaits</strong> <span> ici et ailleurs</span></p>
-            </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-journal-richtext"></i>
-              <span data-purecounter-start="0" data-purecounter-end="20" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Projects</strong> <span>réalisés.</span></p>
-            </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-               <i class="bi bi-code-slash"></i>
-              <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Stack maitrisées</strong> <span> et continue d'en apprendre.</span></p>
-            </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
-              <i class="bi bi-pc-display"></i>
-              <span data-purecounter-start="0" data-purecounter-end="7" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>années d'expérience</strong> <span>dans la tech.</span></p>
-            </div>
-          </div><!-- End Stats Item -->
-
+        <div class="hero__visual" aria-hidden="true">
+          <svg class="hero__swoosh" viewBox="0 0 800 420" data-depth="-0.3">
+            <defs><linearGradient id="sw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff5200" stop-opacity="0"/><stop offset=".45" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb066"/></linearGradient></defs>
+            <path d="M20 400 C 260 380, 520 300, 780 90"/>
+          </svg>
+          <div class="hero__portrait" data-depth="0.35"><img src="assets/img/pro.png" alt="" width="1024" height="1024" fetchpriority="high"></div>
+          <div class="glass glass--code" data-depth="0.9"><span></span><span></span><span></span><span></span></div>
+          <div class="glass glass--tag" data-depth="1.3">&lt;/&gt;</div>
+          <div class="glass glass--chart" data-depth="0.7"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-
       </div>
+    </section>
 
-    </section><!-- /Stats Section -->
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Skills</h2>
-        <p>Mes compétences sont diverses et variées, je suis capable de réaliser des projets de qualité et de valeur.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row skills-content skills-animation">
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>HTML</span> <i class="val">100%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>CSS</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>JavaScript</span> <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-                <span class="skill"><span>Flutter</span> <i class="val">75%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div><!-- End Skills Item -->
-
-              <div class="progress">
-                <span class="skill"><span>React/React native</span> <i class="val">75%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div><!-- End Skills Item -->
-
+    <!-- ===== À PROPOS ===== -->
+    <section class="section about" id="apropos" aria-labelledby="t-about">
+      <div class="wrap about__grid">
+        <figure class="about__photo" data-reveal><img src="assets/img/yves3.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <div class="about__text">
+          <p class="eyebrow" data-i18n="a.eyebrow">À propos</p>
+          <h2 class="h-section" id="t-about" data-i18n="a.title">Une passion pour le code, une vision pour l'innovation</h2>
+          <p data-i18n="a.p1"></p>
+          <p data-i18n="a.p2"></p>
+          <div class="values">
+            <div class="value"><svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 00-2.9-.1zM12 15l-3-3a22 22 0 012-4 12.9 12.9 0 0111-5c0 2.7-.8 7.5-5 11a22 22 0 01-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg><div><b data-i18n="v1.t">Innovation</b><span data-i18n="v1.d">continue</span></div></div>
+            <div class="value"><svg viewBox="0 0 24 24"><path d="M11 17l2 2a1 1 0 003-3M14 14l2.5 2.5a1 1 0 003-3l-3.9-3.9a3 3 0 00-4.2 0l-.9.9a1.5 1.5 0 01-2.1 0 1.5 1.5 0 010-2.1L11 3.5a5 5 0 017 0L21 6M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 003-3M3 4h8"/></svg><div><b data-i18n="v2.t">Collaboration</b><span data-i18n="v2.d">proactive</span></div></div>
+            <div class="value"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9zM11 3L8 9l4 13 4-13-3-6M2 9h20"/></svg><div><b data-i18n="v3.t">Qualité</b><span data-i18n="v3.d">sans compromis</span></div></div>
           </div>
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>PHP</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-                <span class="skill"><span>Laravel</span> <i class="val">90%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>WordPress/CMS</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-            
-            <div class="progress">
-              <span class="skill"><span>Prestashop/CMS</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Photoshop</span> <i class="val">55%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-          </div>
-
         </div>
-
-      </div>
-
-    </section><!-- /Skills Section -->
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Curriculum Vitae</h2>
-        <!-- <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p> -->
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row">
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Informations générales</h3>
-
-            <div class="resume-item pb-0">
-              <h4>Krokpa Yves Roland</h4>
-              <p><em>
-                Développeur web et mobile expérimenté, spécialisé dans la conception d'applications performantes et intuitives. Passionné par les nouvelles technologies, j'accompagne mes clients dans la création de solutions numériques adaptées à leurs besoins.
-              </em></p>
-              <ul>
-                <li>Angré, Abidjan, Côte d'Ivoire</li>
-                <li>(225) 0787866243</li>
-                <li>krokpadev@gmail.com</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>Master en Informatique - Systèmes et Génie Logiciel</h4>
-              <h5>2016 - 2017</h5>
-              <p><em>ITES 2 Plateaux, Abidjan.</em></p>
-              <p>J'ai obtenu le diplome d'ingénieur de conception après un parcours remarquable.</p>
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-              <h4>BTS en Informatique développeur d'application</h4>
-              <h5>2014 - 2015</h5>
-              <p><em>GROUPE IHEM/SO</em></p>
-              <p>Après mon bac j'ai obtenu le brevet de technicien suppérieur en informatique et développeur d'application avec la mention Assez bien.</p>
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-                <h4>Baccalauréat Série D</h4>
-                <h5>2011 - 2012</h5>
-                <p><em>Lycée Moderne 1 Abobo</em></p>
-              </div><!-- Edn Resume Item -->
-
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Experience Professionelle</h3>
-            <div class="resume-item">
-              <h4>Lead Dev</h4>
-              <h5>2019 - Présentement</h5>
-              <p><em>Locatys Sarl, Angré, Abidjan. </em></p>
-              <ul>
-                <li>Pilotage de projets web et mobiles.</li>
-                <li>Développement de nouvelles fonctionnalités.</li>
-                <li>Intégration de nouvelles technologies.</li>
-                <li>Optimisation des performances.</li>
-                <li>Gestion de la qualité du code.</li>
-                <li>Intégration continue et déploiement automatisé.</li>
-                <li>Gestion de la sécurité des applications.</li>
-                <li>Développement d'APIs.</li>
-                <li>Maintenance et support des applications.</li>
-
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-              <h4>Stagiaire développeur</h4>
-              <h5>2018 - 2019</h5>
-              <p><em>Ministère de la défence, Plateau, Abidjan.</em></p>
-              <ul>
-                <li>Dévéloppé une application de suivi budgétaire de la SDSI/DTSI du ministère de la défense.</li>
-                <li>Dévéloppé une application de gestion du parc auto du ministère de la défense.</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-          </div>
-
+        <div class="stats">
+          <div class="stat"><b data-count="7" data-suffix="+">7+</b><span data-i18n="s1">Années d'expérience</span></div>
+          <div class="stat"><b data-count="10" data-suffix="+">10+</b><span data-i18n="s2">Produits développés</span></div>
+          <div class="stat"><b data-i18n="s3.k">3 surfaces</b><span data-i18n="s3">Web · Mobile · API</span></div>
         </div>
-
       </div>
+    </section>
 
-    </section><!-- /Resume Section -->
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Portfolio</h2>
-        <p>Bienvenue dans mon espace portfolio, où je partage les projets qui reflètent ma passion pour le développement web et mobile. Chaque application et chaque site que j'ai réalisés incarnent une solution sur-mesure, pensée pour répondre aux besoins spécifiques de mes clients.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-app">App</li>
-            <li data-filter=".filter-product">Product</li>
-            <li data-filter=".filter-branding">Branding</li>
-            <li data-filter=".filter-books">Books</li>
-          </ul><!-- End Portfolio Filters -->
-
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/locatys-web-2.png"  class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Site Web Locatys</h4>
-                  <p>Site web de la plateforme de collecte et paiement de loyer LOCATYS.</p>
-                  <a href="assets/img/portfolio/locatys-web-2.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a target="_blank" href="locatys-web.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                <div class="portfolio-content h-100">
-                  <img src="assets/img/portfolio/scolarys-web-1.png"  class="img-fluid" alt="">
-                  <div class="portfolio-info">
-                    <h4>Site Web Scolarys</h4>
-                    <p>Site web de la plateforme de gestion d'établissement scolaire SCOLARYS.</p>
-                    <a href="assets/img/portfolio/scolarys-web-1.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                    <a target="_blank" href="scolarys-web.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                  </div>
-                </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                <div class="portfolio-content h-100">
-                  <img src="assets/img/portfolio/locatys-webapp-1.png"  class="img-fluid" alt="">
-                  <div class="portfolio-info">
-                    <h4>Application Web Locatys</h4>
-                    <p>Application web de la plateforme de collecte et paiement de loyer LOCATYS.</p>
-                    <a href="assets/img/portfolio/locatys-webapp-1.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                    <a target="_blank" href="locatys-web-app.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                  </div>
-                </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                <div class="portfolio-content h-100">
-                  <img src="assets/img/portfolio/scolarys-webapp-1.png"  class="img-fluid" alt="">
-                  <div class="portfolio-info">
-                    <h4>Application Web Scolarys</h4>
-                    <p>Application web de la plateforme de gestion d'établissement scolaire SCOLARYS.</p>
-                    <a href="assets/img/portfolio/scolarys-webapp-1.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                    <a target="_blank" href="scolarys-web-app.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                  </div>
-                </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                <div class="portfolio-content h-100">
-                  <img src="assets/img/portfolio/stransport-webapp-1.png"  class="img-fluid" alt="">
-                  <div class="portfolio-info">
-                    <h4>Application web Stransport</h4>
-                    <p>Solution de gestion de compagnies de transport.</p>
-                    <a href="assets/img/portfolio/stransport-webapp-1.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                    <a target="_blank" href="stransport-web-app.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                  </div>
-                </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/bulbe-webapp-1.png"  class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Application web bulbe technologique</h4>
-                  <p>Solution de réparation de terminaux électroniques à domicile.</p>
-                  <a href="assets/img/portfolio/bulbe-webapp-1.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a target="_blank" href="bulbe-webapp.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-          </div><!-- End Portfolio Item -->
-           
-          <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/travel/travel-webapp-1.png"  class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Application web Travel</h4>
-                  <p>Solution de gestion de flotte de véhicules de livraison et de transport.</p>
-                  <a href="assets/img/portfolio/travel/travel-webapp-1.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a target="_blank" href="travel-webapp.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-          </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                <div class="portfolio-content h-100">
-                  <img src="assets/img/portfolio/locatys-app-1.png"  class="img-fluid" alt="">
-                  <div class="portfolio-info">
-                    <h4>Application Mobile Locatys</h4>
-                    <p>Application Mobile de la plateforme de gestion d'établissement scolaire Locatys.</p>
-                    <a href="assets/img/portfolio/locatys-app-1.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                    <a target="_blank" href="locatys-app.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                  </div>
-                </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                <div class="portfolio-content h-100">
-                  <img src="assets/img/portfolio/scolarys-app-1.png"  class="img-fluid" alt="">
-                  <div class="portfolio-info">
-                    <h4>Application Mobile Scolarys</h4>
-                    <p>Application Mobile de la plateforme de gestion d'établissement scolaire SCOLARYS.</p>
-                    <a href="assets/img/portfolio/scolarys-app-1.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                    <a target="_blank" href="scolarys-app.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                  </div>
-                </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/stransport-app-1.png"  class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Application Mobile Stransport</h4>
-                  <p>Application Mobile de la Solution de gestion de compagnies de transport</p>
-                  <a href="assets/img/portfolio/stransport-app-1.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a target="_blank" href="stransport-app.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-          <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-            <div class="portfolio-content h-100">
-              <img src="assets/img/portfolio/bulbe-app-1.png"  class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Application Mobile Bulbe Technologique</h4>
-                <p>Application Mobile de la Solution de réparation de terminaux électroniques à domicile</p>
-                <a href="assets/img/portfolio/bulbe-app-1.png" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a target="_blank" href="bulbe-app.html" title="Plus de détails" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div>
-        </div><!-- End Portfolio Item -->
-
-            
-
-          </div><!-- End Portfolio Container -->
-
+    <!-- ===== PROJETS ===== -->
+    <section class="section projects" id="projets" aria-labelledby="t-projects">
+      <div class="wrap projects__layout">
+        <div class="projects__head">
+          <p class="eyebrow" data-i18n="p.eyebrow">Mes projets</p>
+          <h2 class="h-section" id="t-projects" data-i18n="p.title">Des solutions concrètes pour des besoins réels</h2>
+          <p class="lead" data-i18n="p.lead"></p>
+          <p class="mute" style="color:var(--muted);font-size:.85rem" data-i18n="p.hint">Faites glisser ou utilisez les flèches</p>
         </div>
-
+        <div class="carousel">
+          <div class="carousel__track" id="project-list" tabindex="0" data-i18n-attr="aria-label:p.eyebrow" aria-label="Projets"></div>
+          <div class="carousel__arrows">
+            <button class="arrow arrow--prev" type="button" data-i18n-attr="aria-label:p.prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></button>
+            <button class="arrow arrow--next" type="button" data-i18n-attr="aria-label:p.next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="carousel__bar" aria-hidden="true"><i></i></div>
+        </div>
       </div>
+    </section>
 
-    </section><!-- /Portfolio Section -->
+    <!-- ===== COMPÉTENCES ===== -->
+    <section class="section skills" id="competences" aria-labelledby="t-skills">
+      <div class="wrap">
+        <div class="skills__layout">
+          <div>
+            <p class="eyebrow" data-i18n="k.eyebrow">Mes compétences</p>
+            <h2 class="h-section" id="t-skills" data-i18n="k.title">Un large éventail de technologies</h2>
+          </div>
+          <div class="tiles">
+            <div class="tile"><i class="tech-ico" style="--i:url(/assets/img/tech/laravel.svg);--c:#ff2d20"></i>Laravel</div>
+            <div class="tile"><i class="tech-ico" style="--i:url(/assets/img/tech/flutter.svg);--c:#47c5fb"></i>Flutter</div>
+            <div class="tile"><i class="tech-ico" style="--i:url(/assets/img/tech/php.svg);--c:#8892bf"></i>PHP</div>
+            <div class="tile"><i class="tech-ico" style="--i:url(/assets/img/tech/react.svg);--c:#61dafb"></i>React</div>
+            <div class="tile"><i class="tech-ico" style="--i:url(/assets/img/tech/nodedotjs.svg);--c:#5fa04e"></i>Node.js</div>
+            <div class="tile"><i class="tech-ico" style="--i:url(/assets/img/tech/mysql.svg);--c:#4aa0d5"></i>MySQL</div>
+            <div class="tile"><i class="tech-ico" style="--i:url(/assets/img/tech/postgresql.svg);--c:#6e9ad6"></i>PostgreSQL</div>
+            <div class="tile"><i class="tech-ico" style="--i:url(/assets/img/tech/firebase.svg);--c:#ffca28"></i>Firebase</div>
+            <div class="tile"><svg class="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span data-i18n="k.more">… et bien plus</span></div>
+          </div>
+        </div>
+        <div class="cats" id="cats"></div>
+        <p class="skills__foot" data-i18n="k.foot"></p>
+      </div>
+    </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services section">
+    <!-- ===== EXPÉRIENCE ===== -->
+    <section class="section career" id="experience" aria-labelledby="t-career">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="e.eyebrow">Expérience</p>
+        <h2 class="h-section" id="t-career" data-i18n="e.title">Un parcours construit sur des produits réels</h2>
+        <div class="career__grid">
+          <div class="timeline">
+            <div class="timeline__line" aria-hidden="true"></div>
+            <div class="timeline__fill" aria-hidden="true"></div>
+            <div id="timeline-items"></div>
+          </div>
+          <div class="edu">
+            <h3 data-i18n="edu.title">Formation</h3>
+            <div id="edu-items"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Services</h2>
-        <p>Je transforme vos idées en solutions digitales innovantes grâce à une expertise en développement web et mobile, alliant performance, design, et fiabilité.</p>
-      </div><!-- End Section Title -->
+    <!-- ===== PROCESSUS ===== -->
+    <section class="section process" id="processus" aria-labelledby="t-process">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="pr.eyebrow">Processus</p>
+        <h2 class="h-section" id="t-process" data-i18n="pr.title">Une démarche d'ingénieur, pas un réflexe</h2>
+        <div class="process__track" id="process-items"></div>
+      </div>
+    </section>
 
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon flex-shrink-0"><i class="bi bi-briefcase"></i></div>
+    <!-- ===== CONTACT ===== -->
+    <section class="section contact" id="contact" aria-labelledby="t-contact">
+      <div class="wrap">
+        <div class="cta" data-reveal>
+          <div class="cta__art" aria-hidden="true">
+            <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a2e"/><stop offset="1" stop-color="#ff5200"/></linearGradient></defs>
+              <circle cx="90" cy="80" r="60" fill="url(#c1)" opacity=".9"/>
+              <path d="M0 200 Q100 150 200 190 T400 160 V260 H0z" fill="#0b2a85" opacity=".8"/>
+              <path d="M0 225 Q120 185 230 220 T400 200 V260 H0z" fill="#1747c9" opacity=".9"/>
+              <g stroke="#fff" stroke-opacity=".5" fill="none"><path d="M200 120 V190 M200 120 L150 190 M200 120 L250 190"/></g>
+            </svg>
+          </div>
+          <div class="cta__body">
             <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Développement d'Applications Web</a></h4>
-              <p class="description">Création d'applications web dynamiques et performantes adaptées aux besoins des entreprises.
-
-                Développement de fonctionnalités personnalisées.
-                Utilisation de frameworks modernes comme Laravel, Vue.js, ou React.
-                Intégration d'API et systèmes tiers (paiement, CRM, etc.).
-                Optimisation des performances et sécurité renforcée.</p>
+              <p class="eyebrow" data-i18n="c.eyebrow">Contactez-moi</p>
+              <h2 id="t-contact" data-i18n="c.title">Parlons de votre projet !</h2>
+              <p data-i18n="c.text"></p>
+            </div>
+            <div class="cta__act">
+              <a class="btn btn--primary magnet" href="mailto:krokpadev@gmail.com?subject=Projet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="c.btn">M'écrire maintenant</span></a>
             </div>
           </div>
-          <!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon flex-shrink-0"><i class="bi bi-briefcase"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Développement d'Applications Mobiles</a></h4>
-              <p class="description">Conception d'applications mobiles multiplateformes (Android & iOS) avec Flutter/React native.
-
-                Interfaces utilisateur intuitives et design attrayant.
-                Fonctionnalités natives (notifications, GPS, caméra, etc.).
-                Optimisation pour différents appareils et résolutions.
-                Maintenance et mises à jour régulières.</p>
-            </div>
-          </div>
-          <!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
-            <div class="icon flex-shrink-0"><i class="bi bi-card-checklist"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Création de Sites Web Vitrine et E-Commerce</a></h4>
-              <p class="description">Développement de sites web modernes pour promouvoir des entreprises ou vendre en ligne.
-
-                Design responsive et compatible avec tous les appareils.
-                Intégration de systèmes de gestion de contenu (WordPress, Laravel).
-                Mise en place de solutions de paiement sécurisé et gestion de catalogue.
-                Optimisation SEO pour améliorer la visibilité en ligne.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon flex-shrink-0"><i class="bi bi-bar-chart"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Conception et Intégration d'API</a></h4>
-              <p class="description">Développement d'API robustes pour faciliter la communication entre différents systèmes.
-
-                Création d'API RESTful sécurisées.
-                Documentation claire pour les développeurs tiers.
-                Intégration avec des services externes (Google, Stripe, Firebase, etc.).
-                Tests approfondis pour garantir la fiabilité.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="400">
-            <div class="icon flex-shrink-0"><i class="bi bi-binoculars"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Maintenance et Support Technique</a></h4>
-              <p class="description">Assistance pour assurer le bon fonctionnement des applications et sites web.
-
-                Correction de bugs et optimisation des performances.
-                Mise à jour des frameworks et bibliothèques.
-                Surveillance des serveurs et bases de données.
-                Assistance technique et support utilisateur.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon flex-shrink-0"><i class="bi bi-brightness-high"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">UI/UX Design et Prototypage</a></h4>
-              <p class="description">Création de designs modernes et ergonomiques pour des interfaces utilisateur captivantes.
-
-                Recherche et analyse des besoins utilisateurs.
-                Prototypage interactif avec des outils comme Figma ou Adobe XD.
-                Tests d'utilisabilité pour améliorer l'expérience utilisateur.
-                Collaboration avec les clients pour valider les maquettes avant développement.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="600">
-            <div class="icon flex-shrink-0"><i class="bi bi-calendar4-week"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Eiusmod Tempor</a></h4>
-              <p class="description">Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi</p>
-            </div>
-          </div><!-- End Service Item -->
-
         </div>
-
-      </div>
-
-    </section><!-- /Services Section -->
-
-    <!-- Testimonials Section -->
-    <!-- <section id="testimonials" class="testimonials section light-background">
-
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Clients/Entreprises/Partenaires</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div>
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              },
-              "breakpoints": {
-                "320": {
-                  "slidesPerView": 1,
-                  "spaceBetween": 40
-                },
-                "1200": {
-                  "slidesPerView": 3,
-                  "spaceBetween": 1
-                }
-              }
-            }
-          </script>
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Nous avons confié à Yves la conception d’une application web pour la gestion et le suivi de notre production, et nous avons été impressionnés par le résultat. L’application est intuitive, rapide et parfaitement adaptée à nos besoins. Son professionnalisme et son accompagnement tout au long du projet ont été exemplaires..</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                <h4>IFAMCI</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Yves a développé notre site et application mobile pour la publication de biens immobiliers. Grâce à son travail, nous avons considérablement augmenté notre visibilité en ligne. Son approche méthodique et ses conseils avisés ont fait toute la différence. Nous le recommandons vivement !</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-           
-                
-                <h4>Novatic</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Notre entreprise avait besoin d’un outil pour gérer efficacement les tâches quotidiennes. Yves a su concevoir une solution sur mesure qui a amélioré notre productivité. Son écoute et son souci du détail nous ont particulièrement impressionnés.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                <h3>Soro Yaya</h3>
-                <h4>Locatys</h4>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>J’ai suivi une formation pratique en développement web avec Yves, et cela a été une expérience enrichissante. Sa pédagogie et sa capacité à expliquer des concepts complexes m’ont permis d’acquérir de solides compétences rapidement. Je suis désormais prêt à lancer ma propre startup.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                <h3>Gbadamassi</h3>
-          
-                
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>La plateforme développée par Yves pour la publication d’offres d’emploi est un véritable succès. Elle est fluide, rapide et simple d’utilisation. Nous avons reçu de nombreux retours positifs de nos utilisateurs, et nous sommes ravis de cette collaboration.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                <h3>John Larson</h3>
-                <h4>Novatic</h4>
-              </div>
-            </div>
-
-          </div>
-          <div class="swiper-pagination"></div>
+        <div class="contact__lines">
+          <a class="cline" href="mailto:krokpadev@gmail.com"><small data-i18n="c.mail">E-mail</small><span>krokpadev@gmail.com</span></a>
+          <a class="cline" href="tel:+2250787866243"><small data-i18n="c.phone">Téléphone</small><span>+225 07 87 86 62 43</span></a>
+          <a class="cline" href="https://www.linkedin.com/in/krokpa-yao-yves-roland-b692ba141/" target="_blank" rel="noopener"><small data-i18n="c.linkedin">LinkedIn</small><span>Krokpa Yao Yves-Roland ↗</span></a>
+          <div class="cline"><small data-i18n="c.place">Localisation</small><span><span data-i18n="c.placev">Angré, Abidjan</span> · <span data-clock>--:--</span></span></div>
         </div>
-
       </div>
-
-    </section> -->
-    <!-- /Testimonials Section -->
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Contact</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-5">
-
-            <div class="info-wrap">
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
-                <i class="bi bi-geo-alt flex-shrink-0"></i>
-                <div>
-                  <h3>Addresse</h3>
-                  <p>Rue L155, Angré, Abidjan, Côte d’Ivoire</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-                <i class="bi bi-telephone flex-shrink-0"></i>
-                <div>
-                  <h3>Appelez moi au</h3>
-                  <p>+225 0787866243 / +225 0150770910</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-                <i class="bi bi-envelope flex-shrink-0"></i>
-                <div>
-                  <h3>Joignez moi par mail</h3>
-                  <p>krokpadev@gmail.com</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d248.25392410615729!2d-3.986024669453915!3d5.407407975677407!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sci!4v1736952357242!5m2!1sfr!2sci" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-          </div>
-
-          <div class="col-lg-7">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <label for="name-field" class="pb-2">Votre nom</label>
-                  <input type="text" name="name" id="name-field" class="form-control" required="">
-                </div>
-
-                <div class="col-md-6">
-                  <label for="email-field" class="pb-2">Votre email</label>
-                  <input type="email" class="form-control" name="email" id="email-field" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <label for="subject-field" class="pb-2">Objet</label>
-                  <input type="text" class="form-control" name="subject" id="subject-field" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <label for="message-field" class="pb-2">Message</label>
-                  <textarea class="form-control" name="message" rows="10" id="message-field" required=""></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
-                </div>
-
-              </div>
-            </form>
-          </div><!-- End Contact Form -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Contact Section -->
-
+    </section>
   </main>
 
-  <footer id="footer" class="footer position-relative light-background">
-
-    <div class="container">
-      <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">Krokpa Yves Roland</strong> <span>Tout droits reservés.</span></p>
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Développé par <a href="https://krokpa.github.io/">Krokpa Yves Roland</a> propulsé par <a href="https://github.com">Github</a>
-      </div>
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <a class="brand" href="#accueil"><img src="assets/img/logo.svg" alt=""><span>Krokpa Yao<br>Yves-Roland</span></a>
+      <span class="footer__tag" data-i18n="f.tag">Développer aujourd'hui, innover demain.</span>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#accueil" data-i18n="n.home">Accueil</a><a href="#apropos" data-i18n="n.about">À propos</a><a href="#projets" data-i18n="n.projects">Projets</a><a href="#competences" data-i18n="n.skills">Compétences</a><a href="#experience" data-i18n="n.exp">Expérience</a><a href="#contact" data-i18n="n.contact">Contact</a>
+      </nav>
+      <div class="social"><a href="https://www.linkedin.com/in/krokpa-yao-yves-roland-b692ba141/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4V21H3zM9.75 9.75h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a href="mailto:krokpadev@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 7.2L4.2 7H4v1.3l8 5.4 8-5.4V7h-.2z"/></svg></a></div>
+      <span class="footer__copy">© <span data-year>2026</span> Krokpa Yao Yves-Roland. <span data-i18n="f.rights">Tous droits réservés.</span></span>
+      <a class="to-top magnet" href="#accueil" data-i18n-attr="aria-label:f.top" aria-label="Haut de page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6l6-6 6 6"/></svg></a>
     </div>
-
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <aside class="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__scrim"></div>
+    <div class="drawer__panel">
+      <button class="drawer__close" type="button">Fermer ✕</button>
+      <div class="drawer__body"></div>
+    </div>
+  </aside>
+  <div class="lightbox" role="dialog" aria-label="Image"><img src="" alt=""></div>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+  <script src="assets/vendor/gsap/gsap.min.js"></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis/lenis.min.js"></script>
+  <script src="assets/js/data/projects.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/sections.js"></script>
+  <script src="assets/js/projects.js"></script>
 </body>
-
 </html>
