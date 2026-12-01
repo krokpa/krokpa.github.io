@@ -4,6 +4,8 @@
 window.KY_PROJECTS = [
   {
     id: "locatys", name: "Locatys",
+    platforms: ["web", "mobile", "api"],
+    mobile: [],
     tags: ["Laravel", "Flutter", "Mobile Money", "API"],
     cover: "assets/img/portfolio/locatys-webapp-2.png",
     gallery: ["assets/img/portfolio/locatys-webapp-2.png", "assets/img/portfolio/locatys-webapp-3.png", "assets/img/portfolio/locatys-webapp-4.png", "assets/img/portfolio/locatys-webapp-5.png", "assets/img/portfolio/locatys-webapp-6.png", "assets/img/portfolio/locatys-webapp-7.png"],
@@ -37,6 +39,8 @@ window.KY_PROJECTS = [
   },
   {
     id: "scolarys", name: "Scolarys",
+    platforms: ["web", "mobile"],
+    mobile: [],
     tags: ["Laravel", "Multi-tenant", "Flutter", "E-learning"],
     cover: "assets/img/portfolio/scolarys-dashboard.jpg",
     gallery: ["assets/img/portfolio/scolarys-dashboard.jpg", "assets/img/portfolio/scolarys-login.jpg", "assets/img/portfolio/scolarys-webapp-5.png", "assets/img/portfolio/scolarys-webapp-6.png", "assets/img/portfolio/scolarys-app-1.png"],
@@ -70,6 +74,8 @@ window.KY_PROJECTS = [
   },
   {
     id: "transpro", name: "TransPro CI",
+    platforms: ["web", "mobile", "api"],
+    mobile: ["assets/img/portfolio/transpro-mobile-1.jpg", "assets/img/portfolio/transpro-mobile-2.jpg", "assets/img/portfolio/transpro-mobile-3.jpg", "assets/img/portfolio/transpro-mobile-4.jpg"],
     tags: ["NestJS", "Next.js", "Flutter", "Temps réel"],
     cover: "assets/img/portfolio/transpro-dashboard.jpg",
     gallery: ["assets/img/portfolio/transpro-dashboard.jpg", "assets/img/portfolio/transpro-voyages.jpg", "assets/img/portfolio/transpro-landing.jpg"],
@@ -85,7 +91,7 @@ window.KY_PROJECTS = [
         features: ["Voyages, horaires, lignes, gares, véhicules et chauffeurs.", "Réservation avec choix de siège, billets QR, scan à l'embarquement.", "Colis et bagages, caisse par gare, provisions, reversements, dépenses.", "Paiement Mobile Money et carte, SMS, notifications push.", "Suivi du bus par GPS sur carte, en temps réel.", "API publique : clés, plans payants, webhooks signés, journal d'usage."],
         contribution: ["Conception de l'architecture et du modèle de données (monorepo, API, web, mobile).", "Projet personnel mené seul, du cadrage à la configuration de déploiement.", "Développement piloté avec des outils d'IA (Claude Code) : spécifications, décisions et revues par mes soins."],
         technical: ["White-label complet : nom, couleurs, logo et manifest PWA pilotés par la configuration.", "Multi-tenant avec plans d'abonnement ; un audit interne a corrigé une race condition sur les sièges et une fuite entre tenants.", "Client desktop .NET (WPF) et impression de tickets via QZ Tray."],
-        note: "Aucune URL publique confirmée à ce jour. Captures du tableau de bord sur une base de démonstration (chiffres fictifs), puis section Fonctionnalités de la landing page.",
+        note: "Aucune URL publique confirmée à ce jour. Captures du tableau de bord sur une base de démonstration (chiffres fictifs), puis section Fonctionnalités de la landing page. Captures mobiles : application Flutter sur émulateur Android, branchée sur une API et une base de démonstration locales.",
       },
       en: {
         kind: "B2B2C SaaS · Web + Mobile + public API", period: "2026", status: "Advanced · deployment configured",
@@ -97,12 +103,14 @@ window.KY_PROJECTS = [
         features: ["Trips, schedules, routes, stations, vehicles and drivers.", "Booking with seat selection, QR tickets, boarding scan.", "Parcels and luggage, per-station cash, provisions, payouts, expenses.", "Mobile Money and card payments, SMS, push notifications.", "Live bus tracking by GPS on a map.", "Public API: keys, paid plans, signed webhooks, usage log."],
         contribution: ["Architecture and data model design (monorepo, API, web, mobile).", "Solo personal project, from scoping to deployment configuration.", "Built with AI tooling (Claude Code): specifications, decisions and reviews by me."],
         technical: ["Full white-label: name, colours, logo and PWA manifest driven by configuration.", "Multi-tenant with subscription plans; an internal audit fixed a seat race condition and a cross-tenant leak.", "Desktop .NET (WPF) client and ticket printing via QZ Tray."],
-        note: "No public URL confirmed so far. Dashboard screenshots on a demo database (fictional figures), then the Features section of the landing page.",
+        note: "No public URL confirmed so far. Dashboard screenshots on a demo database (fictional figures), then the Features section of the landing page. Mobile screenshots: Flutter app on an Android emulator, connected to a local demo API and database.",
       },
     },
   },
   {
     id: "locationvente", name: "LocationVente",
+    platforms: ["web", "mobile", "api"],
+    mobile: [],
     tags: ["Next.js", "Fastify", "PostGIS", "Flutter"],
     cover: "assets/img/portfolio/locationvente-accueil.jpg",
     gallery: ["assets/img/portfolio/locationvente-accueil.jpg", "assets/img/portfolio/locationvente-carte.jpg", "assets/img/portfolio/locationvente-annonces.jpg"],
@@ -136,6 +144,8 @@ window.KY_PROJECTS = [
   },
   {
     id: "mondepot", name: "Mondepot",
+    platforms: ["web", "mobile", "desktop"],
+    mobile: [],
     tags: ["Laravel", "Livewire", "Flutter Desktop", "Offline-first"],
     cover: "assets/img/portfolio/mondepot-pos.jpg",
     gallery: ["assets/img/portfolio/mondepot-pos.jpg", "assets/img/portfolio/mondepot-produits.jpg"],
@@ -169,6 +179,8 @@ window.KY_PROJECTS = [
   },
   {
     id: "kolos", name: "KOLOS",
+    platforms: ["web"],
+    mobile: [],
     tags: ["Laravel", "Livewire", "Multi-tenant", "PDF"],
     cover: "assets/img/portfolio/travel/travel-webapp-1.png",
     gallery: ["assets/img/portfolio/travel/travel-webapp-1.png"],
@@ -202,6 +214,8 @@ window.KY_PROJECTS = [
   },
   {
     id: "stransport", name: "Stransport",
+    platforms: ["web", "mobile"],
+    mobile: [],
     tags: ["Web", "Mobile", "Transport"],
     cover: "assets/img/portfolio/stransport-webapp-2.png",
     gallery: ["assets/img/portfolio/stransport-webapp-2.png", "assets/img/portfolio/stransport-webapp-3.png", "assets/img/portfolio/stransport-webapp-4.png", "assets/img/portfolio/stransport-webapp-5.png", "assets/img/portfolio/stransport-app-1.png", "assets/img/portfolio/stransport-app-2.png"],
@@ -231,6 +245,8 @@ window.KY_PROJECTS = [
   },
   {
     id: "bulbe", name: "Bulbe Technologique",
+    platforms: ["web", "mobile"],
+    mobile: [],
     tags: ["Web", "Mobile", "Réparation"],
     cover: "assets/img/portfolio/bulbe-webapp-1.png",
     gallery: ["assets/img/portfolio/bulbe-webapp-1.png", "assets/img/portfolio/bulbe-webapp-3.png", "assets/img/portfolio/bulbe-webapp-4.png", "assets/img/portfolio/bulbe-app-3.png", "assets/img/portfolio/bulbe-app-4.png", "assets/img/portfolio/bulbe-app-5.png"],
@@ -260,6 +276,8 @@ window.KY_PROJECTS = [
   },
   {
     id: "notify", name: "Locatys Messaging",
+    platforms: ["api"],
+    mobile: [],
     tags: ["Laravel", "API", "Webhooks", "Sécurité"],
     cover: "assets/img/portfolio/notify-dashboard.png",
     gallery: ["assets/img/portfolio/notify-dashboard.png"],
@@ -293,6 +311,8 @@ window.KY_PROJECTS = [
   },
   {
     id: "fixeo", name: "Fixeo",
+    platforms: ["web", "mobile"],
+    mobile: ["assets/img/portfolio/fixeo-mobile-1.jpg", "assets/img/portfolio/fixeo-mobile-2.jpg", "assets/img/portfolio/fixeo-mobile-3.jpg", "assets/img/portfolio/fixeo-mobile-4.jpg"],
     tags: ["Laravel", "Filament", "IA", "Flutter"],
     cover: "assets/img/portfolio/fixeo-ecrans.jpg",
     gallery: ["assets/img/portfolio/fixeo-ecrans.jpg", "assets/img/portfolio/fixeo-backoffice-plans.jpg", "assets/img/portfolio/fixeo-backoffice-dashboard.jpg"],
@@ -308,7 +328,7 @@ window.KY_PROJECTS = [
         features: ["Authentification par OTP SMS, KYC des professionnels.", "Machine d'états des demandes, relances automatiques, litiges, avis.", "Matching géographique (PostGIS), notifications push FCM.", "Message vocal avec transcription.", "Back-office Filament, droits des personnes sur leurs données."],
         contribution: ["Projet personnel mené seul : backend, application Flutter, design system.", "Développement piloté avec des outils d'IA (Claude Code) : spécifications, décisions et revues par mes soins."],
         technical: ["Taxonomie unique, source de vérité de l'IA et de la base de données.", "Design system par jetons, avec génération Dart et contrôle automatique des contrastes."],
-        note: "Pas encore de dépôt distant ni d'hébergement. Visuels : maquettes du parcours client (guide de style, personnes fictives), puis captures du back-office sur une base de démonstration.",
+        note: "Pas encore de dépôt distant ni d'hébergement. Visuels : maquettes du parcours client (guide de style, personnes fictives), puis captures du back-office sur une base de démonstration. Captures mobiles : application Flutter sur émulateur Android, branchée sur l'API locale (données de démonstration).",
       },
       en: {
         kind: "Matchmaking platform · AI + Mobile", period: "2026", status: "In advanced development · pilot planned",
@@ -320,7 +340,7 @@ window.KY_PROJECTS = [
         features: ["SMS OTP authentication, KYC for professionals.", "Request state machine, automatic reminders, disputes, reviews.", "Geographic matching (PostGIS), FCM push notifications.", "Voice message with transcription.", "Filament back-office, data-subject rights."],
         contribution: ["Solo personal project: backend, Flutter app, design system.", "Built with AI tooling (Claude Code): specifications, decisions and reviews by me."],
         technical: ["Single taxonomy, source of truth for both the AI and the database.", "Token-based design system with Dart generation and automated contrast checks."],
-        note: "No remote repository or hosting yet. Visuals: customer-journey mock-ups (style guide, fictional people), then back-office screenshots on a demo database.",
+        note: "No remote repository or hosting yet. Visuals: customer-journey mock-ups (style guide, fictional people), then back-office screenshots on a demo database. Mobile screenshots: Flutter app on an Android emulator, connected to the local API (demo data).",
       },
     },
   },

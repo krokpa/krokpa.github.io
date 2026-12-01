@@ -206,3 +206,27 @@ a.cline:hover { transform: translateY(-4px); border-color: var(--orange); }
 .social a { width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); transition: background 0.3s, border-color 0.3s; }
 .social a:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
 .social svg { width: 1rem; height: 1rem; fill: currentColor; }
+
+/* ---------- Projets : filtres, badges, téléphone ---------- */
+.pfilters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.2rem; }
+.pfilter { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--text); font-weight: 600; font-size: 0.88rem; transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s var(--ease); }
+.pfilter b { font-size: 0.72rem; min-width: 1.35rem; padding: 0.05rem 0.4rem; border-radius: 999px; background: var(--line); text-align: center; }
+.pfilter:hover { transform: translateY(-2px); border-color: var(--orange); }
+.pfilter.is-on { background: var(--orange-grad); border-color: transparent; color: #fff; }
+.pfilter.is-on b { background: rgba(255, 255, 255, 0.28); }
+.pcard__img { position: relative; }
+.pcard__n { position: absolute; top: 0.6rem; left: 0.7rem; font: 700 0.72rem/1 Poppins, sans-serif; letter-spacing: 0.08em; color: #fff; background: rgba(5, 11, 31, 0.72); padding: 0.3rem 0.5rem; border-radius: 6px; backdrop-filter: blur(6px); }
+.pbadges { position: absolute; left: 0.6rem; bottom: 0.6rem; display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.pbadge { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.22rem 0.5rem; border-radius: 6px; color: #fff; background: rgba(5, 11, 31, 0.78); backdrop-filter: blur(6px); }
+.pbadge--mobile { background: var(--orange); }
+.pcard__phone { position: absolute; right: 0.8rem; bottom: -1.6rem; width: 29%; aspect-ratio: 9 / 19.5; border-radius: 14px; background: #0b1226; padding: 3px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45); transform: rotate(6deg); transition: transform 0.6s var(--ease); }
+.pcard__phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 11px; }
+.pcard:hover .pcard__phone { transform: rotate(0deg) translateY(-12px); }
+.pcard:hover .pcard__img img:first-child { transform: scale(1.05); }
+
+.d-phones { display: flex; gap: 1.2rem; overflow-x: auto; padding: 0.5rem 0.2rem 1.2rem; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.phone { flex: 0 0 min(52vw, 200px); scroll-snap-align: start; cursor: zoom-in; margin: 0; }
+.phone__screen { aspect-ratio: 9 / 19.5; border-radius: 28px; background: #0b1226; padding: 6px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4), inset 0 0 0 2px rgba(255, 255, 255, 0.08); position: relative; transition: transform 0.5s var(--ease); }
+.phone__screen::before { content: ""; position: absolute; top: 11px; left: 50%; width: 28%; height: 5px; border-radius: 4px; background: #0b1226; transform: translateX(-50%); z-index: 2; }
+.phone__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 22px; display: block; }
+.phone:hover .phone__screen { transform: translateY(-6px) rotate(-1deg); }

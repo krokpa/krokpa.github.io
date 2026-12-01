@@ -16,17 +16,43 @@
   const prev = $(".arrow--prev");
   const next = $(".arrow--next");
 
-  function renderCards() {
-    track.innerHTML = DATA.map((p) => {
+  const filtersEl = $("#pfilters");
+  let filter = "all";
+  const FILTERS = ["all", "web", "mobile", "api"];
+  const shown = () => DATA.filter((p) => filter === "all" || (p.platforms || []).includes(filter));
+
+  function renderFilters() {
+    if (!filtersEl) return;
+    filtersEl.innerHTML = FILTERS.map((f) => {
+      const n = DATA.filter((p) => f === "all" || (p.platforms || []).includes(f)).length;
+      return `<button type="button" role="tab" class="pfilter${f === filter ? " is-on" : ""}" data-filter="${f}" aria-selected="${f === filter}">${esc(KY.t("p." + f))}<b>${n}</b></button>`;
+    }).join("");
+  }
+
+  function renderCards(animate) {
+    const list = shown();
+    track.innerHTML = list.map((p, i) => {
       const t = tx(p);
+      const badges = (p.platforms || []).filter((x) => x !== "desktop").map((x) => `<span class="pbadge pbadge--${x}">${esc(KY.t("p." + x))}</span>`).join("");
+      const phone = p.mobile && p.mobile.length ? `<div class="pcard__phone"><img src="${esc(p.mobile[0])}" alt="" loading="lazy" decoding="async" draggable="false"></div>` : "";
       return `<a class="pcard" href="#projet-${esc(p.id)}" data-project="${esc(p.id)}" draggable="false" aria-label="${esc(KY.t("p.open"))} : ${esc(p.name)}">
-        <div class="pcard__img"><img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async" draggable="false"></div>
+        <div class="pcard__img"><img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async" draggable="false">${phone}<span class="pcard__n">${String(i + 1).padStart(2, "0")}</span><div class="pbadges">${badges}</div></div>
         <div class="pcard__body"><h3>${esc(p.name)}</h3><p>${esc(t.tagline)}</p>
         <div class="chips">${p.tags.slice(0, 3).map((g) => `<span class="chip">${esc(g)}</span>`).join("")}</div></div>
       </a>`;
     }).join("");
+    renderFilters();
+    track.scrollLeft = 0;
     update();
+    if (animate && !reduceMotion) gsap.from(track.children, { opacity: 0, y: 40, scale: 0.96, duration: 0.7, ease: "power3.out", stagger: 0.07, clearProps: "all" });
   }
+
+  filtersEl && filtersEl.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-filter]");
+    if (!b || b.dataset.filter === filter) return;
+    filter = b.dataset.filter;
+    renderCards(true);
+  });
 
   function update() {
     const max = track.scrollWidth - track.clientWidth;
@@ -84,6 +110,7 @@
       ${t.context ? block(L.ctx, `<p>${esc(t.context)}</p>`) : ""}${t.problem ? block(L.pb, `<p>${esc(t.problem)}</p>`) : ""}${t.solution ? block(L.sol, `<p>${esc(t.solution)}</p>`) : ""}
       ${block(L.feat, ul(t.features))}${block(L.me, ul(t.contribution))}${block(L.tech, ul(t.technical))}
       ${p.stack && p.stack.length ? block(L.stack, `<div class="d-stack">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>`) : ""}
+      ${p.mobile && p.mobile.length ? `<div class="d-block"><h3>${esc(KY.t("p.mobileTitle"))}</h3><div class="d-phones" data-lenis-prevent>${p.mobile.map((g, i) => `<figure class="phone" data-zoom="${esc(g)}"><div class="phone__screen"><img src="${esc(g)}" alt="${esc(p.name)} mobile ${i + 1}" loading="lazy" decoding="async"></div></figure>`).join("")}</div></div>` : ""}
       ${p.gallery && p.gallery.length ? `<div class="d-gallery">${p.gallery.map((g, i) => `<figure data-zoom="${esc(g)}"><img src="${esc(g)}" alt="${esc(p.name)} ${i + 1}" loading="lazy" decoding="async"></figure>`).join("")}</div>` : ""}
       ${t.note ? `<p style="margin-top:2rem;color:var(--muted);font-size:.85rem">${esc(t.note)}</p>` : ""}`;
     $(".drawer__close").textContent = KY.t("p.close");
@@ -142,10 +169,10 @@
 
   /* ---------- Langue ---------- */
   document.addEventListener("ky:lang", () => {
-    renderCards();
+    renderCards(false);
     if (isOpen && currentId) { const p = DATA.find((x) => x.id === currentId); p && render(p); }
   });
-  renderCards();
+  renderCards(false);
 
   KY.loaderDone.then(() => {
     const m = location.hash.match(/^#projet-(.+)$/);
