@@ -38,6 +38,7 @@ Les chemins d'icônes dans `--i:url(/assets/img/tech/…)` sont **absolus depuis
 - TransPro : section « Fonctionnalités » de la landing (la page contient des chiffres marketing non vérifiés : ne pas les afficher). Fixeo : maquettes du guide de style (personnes fictives).
 - Captures mobiles (champ `mobile` des projets, affichées en cadres de téléphone dans le tiroir) : Fixeo (appli Flutter sur émulateur Android + API locale, base `fixeo_demo`) et TransPro (appli Flutter sur une **copie** du dépôt repointée vers l'API locale, car l'original vise l'API de production ; comptes de démo, données fictives). Scolarys mobile n'a qu'un écran « Coming soon » : non capturé.
 - Filtres Tous / Web / Mobile / API : champ `platforms` de chaque projet dans `projects.js`.
+- Perse Ivoire : captures du site (copie isolée du projet, base SQLite de démonstration créée pour l'occasion ; la base MySQL réelle n'est jamais utilisée). Site réalisé pour un client : le dire, ne reprendre aucun chiffre de l'entreprise.
 - KOLOS, Bulbe, Locatys : captures plus anciennes de l'ancien portfolio.
 - Le guide de style Fixeo est servi sans en-tête UTF-8 : le recharger via `fetch` + `TextDecoder` pour éviter les accents cassés.
 
