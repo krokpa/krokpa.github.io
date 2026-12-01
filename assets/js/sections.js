@@ -57,8 +57,8 @@
         gsap.to(o, { v: end, duration: 1.8, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 90%", once: true }, onUpdate: () => { el.textContent = Math.round(o.v) + suf; } });
       });
 
-      // Cartes projets
-      gsap.from(".pcard", { opacity: 0, y: 70, rotate: 2, stagger: 0.09, duration: 1.1, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".carousel", start: "top 85%", once: true } });
+      // Vitrine projets
+      gsap.from(".ps__head > *, .ps__list", { opacity: 0, y: 50, stagger: 0.12, duration: 1, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".ps__head", start: "top 85%", once: true } });
 
       // Tuiles de compétences
       gsap.from(".tile", { opacity: 0, y: 50, scale: 0.85, stagger: 0.06, duration: 0.9, ease: "back.out(1.6)", clearProps: "transform,opacity", scrollTrigger: { trigger: ".tiles", start: "top 88%", once: true } });

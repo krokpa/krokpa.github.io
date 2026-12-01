@@ -10,81 +10,203 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const tx = (p) => p.t[KY.lang()] || p.t.fr;
 
-  /* ---------- Carrousel ---------- */
-  const track = $("#project-list");
-  const bar = $(".carousel__bar i");
-  const prev = $(".arrow--prev");
-  const next = $(".arrow--next");
-
+  /* ---------- Vitrine : index + scène animée ---------- */
+  const psEl = $("#ps");
+  const listEl = $("#ps-list");
+  const stage = $("#ps-stage");
+  const devEl = $("#ps-devices");
+  const infoEl = $("#ps-info");
+  const bigEl = $("#ps-big");
   const filtersEl = $("#pfilters");
-  let filter = "all";
   const FILTERS = ["all", "web", "mobile", "api"];
+  const AUTO_MS = 7000;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const narrow = matchMedia("(max-width: 899px)");
+  const ARROW_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6l-6 6 6 6"/></svg>';
+  const ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>';
+
+  let filter = "all", cur = 0, list = [], auto = null, manual = false, inView = false, revealed = false, parallaxOn = false, hoverT = null;
+  let tilt = null;
+
   const shown = () => DATA.filter((p) => filter === "all" || (p.platforms || []).includes(filter));
+  const num = (i) => String(i + 1).padStart(2, "0");
 
   function renderFilters() {
-    if (!filtersEl) return;
     filtersEl.innerHTML = FILTERS.map((f) => {
       const n = DATA.filter((p) => f === "all" || (p.platforms || []).includes(f)).length;
-      return `<button type="button" role="tab" class="pfilter${f === filter ? " is-on" : ""}" data-filter="${f}" aria-selected="${f === filter}">${esc(KY.t("p." + f))}<b>${n}</b></button>`;
+      return `<button type="button" class="pfilter${f === filter ? " is-on" : ""}" data-filter="${f}" aria-pressed="${f === filter}">${esc(KY.t("p." + f))}<b>${n}</b></button>`;
     }).join("");
   }
 
-  function renderCards(animate) {
-    const list = shown();
-    track.innerHTML = list.map((p, i) => {
-      const t = tx(p);
-      const badges = (p.platforms || []).filter((x) => x !== "desktop").map((x) => `<span class="pbadge pbadge--${x}">${esc(KY.t("p." + x))}</span>`).join("");
-      const phone = p.mobile && p.mobile.length ? `<div class="pcard__phone"><img src="${esc(p.mobile[0])}" alt="" loading="lazy" decoding="async" draggable="false"></div>` : "";
-      return `<a class="pcard" href="#projet-${esc(p.id)}" data-project="${esc(p.id)}" draggable="false" aria-label="${esc(KY.t("p.open"))} : ${esc(p.name)}">
-        <div class="pcard__img"><img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async" draggable="false">${phone}<span class="pcard__n">${String(i + 1).padStart(2, "0")}</span><div class="pbadges">${badges}</div></div>
-        <div class="pcard__body"><h3>${esc(p.name)}</h3><p>${esc(t.tagline)}</p>
-        <div class="chips">${p.tags.slice(0, 3).map((g) => `<span class="chip">${esc(g)}</span>`).join("")}</div></div>
-      </a>`;
-    }).join("");
+  function listHTML() {
+    return list.map((p, i) => `<li role="presentation"><button type="button" role="tab" class="psi${i === cur ? " is-on" : ""}" data-i="${i}" aria-selected="${i === cur}" tabindex="${i === cur ? 0 : -1}"><span class="psi__n">${num(i)}</span><span class="psi__t"><b>${esc(p.name)}</b><small>${esc(tx(p).tagline)}</small></span><span class="psi__bar"><i></i></span></button></li>`).join("");
+  }
+
+  function devicesHTML(p) {
+    const ph = (p.mobile || []).slice(0, 2);
+    const phones = ph.map((src, k) => `<div class="dv dv--phone dv--p${k}" data-open><div class="dv__float"><div class="phone__screen"><img src="${esc(src)}" alt="" decoding="async" draggable="false"></div></div></div>`).join("");
+    return `<div class="dv dv--browser${ph.length ? "" : " is-solo"}" data-open role="button" tabindex="0" aria-label="${esc(KY.t("p.open"))} : ${esc(p.name)}"><div class="bw"><div class="bw__bar"><i></i><i></i><i></i><span>${esc(p.name)}</span></div><div class="bw__view"><img src="${esc(p.cover)}" alt="${esc(p.name)}" decoding="async" draggable="false"></div></div></div>${phones}`;
+  }
+
+  function infoHTML(p) {
+    const t = tx(p);
+    return `<div class="si__top"><span>${esc(t.kind)}</span><span class="si__period">${esc(t.period)}</span></div>
+      <h3 class="si__name">${esc(p.name)}</h3>
+      <p class="si__lead">${esc(t.lead)}</p>
+      <div class="si__foot"><div class="chips">${p.tags.slice(0, 4).map((g) => `<span class="chip">${esc(g)}</span>`).join("")}</div>
+      <div class="si__actions"><button type="button" class="si__cta" data-open>${esc(KY.t("p.case"))} ${ARROW_R}</button>
+      <div class="si__nav"><button type="button" data-dir="-1" aria-label="${esc(KY.t("p.prev"))}">${ARROW_L}</button><button type="button" data-dir="1" aria-label="${esc(KY.t("p.next"))}">${ARROW_R}</button></div></div></div>`;
+  }
+
+  function bindTilt() {
+    const bw = devEl.querySelector(".dv--browser");
+    const phones = [...devEl.querySelectorAll(".dv--phone")];
+    if (!fine || reduceMotion || !bw) { tilt = null; return; }
+    gsap.set(bw, { transformPerspective: 1400 });
+    tilt = {
+      ry: gsap.quickTo(bw, "rotateY", { duration: 0.8, ease: "power3.out" }),
+      rx: gsap.quickTo(bw, "rotateX", { duration: 0.8, ease: "power3.out" }),
+      ph: phones.map((el, k) => ({ x: gsap.quickTo(el, "x", { duration: 1, ease: "power3.out" }), y: gsap.quickTo(el, "y", { duration: 1, ease: "power3.out" }), k })),
+    };
+  }
+
+  function paint(p, i, hidden) {
+    devEl.innerHTML = devicesHTML(p);
+    infoEl.innerHTML = infoHTML(p);
+    bigEl.textContent = num(i);
+    stage.dataset.id = p.id;
+    parallaxOn = false;
+    bindTilt();
+    if (hidden) gsap.set([...devEl.children, ...infoEl.children, bigEl], { opacity: 0 });
+  }
+
+  function enter(dir) {
+    const bw = devEl.querySelector(".dv--browser");
+    const phones = devEl.querySelectorAll(".dv--phone");
+    if (reduceMotion) { gsap.set([...devEl.children, ...infoEl.children, bigEl], { opacity: 1 }); return; }
+    gsap.fromTo(bw, { opacity: 0, x: 90 * dir, rotateY: -16 * dir, rotateX: 0, scale: 0.92 }, { opacity: 1, x: 0, rotateY: 0, scale: 1, duration: 1.1, ease: "expo.out", overwrite: true });
+    gsap.fromTo(phones, { opacity: 0, y: 110, rotate: (k) => (k ? 16 : -14) }, { opacity: 1, y: 0, rotate: (k) => (k ? 5 : -4), duration: 1.2, ease: "expo.out", stagger: 0.14, delay: 0.18, overwrite: true });
+    gsap.fromTo(infoEl.children, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.07, delay: 0.12, overwrite: true });
+    gsap.fromTo(bigEl, { opacity: 0, x: -50 * dir }, { opacity: 1, x: 0, duration: 1, ease: "expo.out", overwrite: true });
+    gsap.delayedCall(1.2, () => { parallaxOn = true; });
+  }
+
+  function syncList() {
+    $$(".psi", listEl).forEach((b) => {
+      const on = +b.dataset.i === cur;
+      b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+    });
+    gsap.set($$(".psi__bar i", listEl), { clearProps: "transform" });
+    const btn = $(".psi.is-on", listEl);
+    if (btn && narrow.matches && listEl.scrollWidth > listEl.clientWidth) listEl.scrollTo({ left: btn.parentElement.offsetLeft - (listEl.clientWidth - btn.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  /* Rotation automatique (s'arrête dès que l'utilisateur interagit) */
+  function stopAuto(perm) {
+    if (auto) { auto.kill(); auto = null; }
+    if (perm) { manual = true; psEl.classList.add("is-manual"); }
+  }
+  function startAuto() {
+    stopAuto();
+    if (reduceMotion || manual || !inView || list.length < 2) return;
+    const bar = $(".psi.is-on .psi__bar i", listEl);
+    if (!bar) return;
+    gsap.set(bar, { scaleX: 0 });
+    auto = gsap.to(bar, { scaleX: 1, duration: AUTO_MS / 1000, ease: "none", onComplete: () => go((cur + 1) % list.length, false) });
+  }
+
+  function go(i, user) {
+    if (!list.length) return;
+    i = (i + list.length) % list.length;
+    if (user) stopAuto(true);
+    if (i === cur) return;
+    const dir = i > cur ? 1 : -1;
+    cur = i;
+    syncList();
+    if (reduceMotion) { paint(list[cur], cur); return; }
+    parallaxOn = false;
+    gsap.to([...devEl.children, ...infoEl.children], {
+      opacity: 0, y: -16, duration: 0.24, ease: "power2.in", overwrite: true,
+      onComplete: () => { paint(list[cur], cur, true); enter(dir); startAuto(); },
+    });
+  }
+
+  function renderAll(animate, keep) {
+    list = shown();
+    if (!keep || cur >= list.length) cur = 0;
     renderFilters();
-    track.scrollLeft = 0;
-    update();
-    if (animate && !reduceMotion) gsap.from(track.children, { opacity: 0, y: 40, scale: 0.96, duration: 0.7, ease: "power3.out", stagger: 0.07, clearProps: "all" });
+    listEl.innerHTML = listHTML();
+    paint(list[cur], cur, animate && !reduceMotion);
+    if (animate) {
+      if (!reduceMotion) { gsap.from($$(".psi", listEl), { opacity: 0, x: -24, duration: 0.7, ease: "expo.out", stagger: 0.05, clearProps: "opacity,transform" }); }
+      enter(1);
+    }
   }
 
-  filtersEl && filtersEl.addEventListener("click", (e) => {
+  filtersEl.addEventListener("click", (e) => {
     const b = e.target.closest("[data-filter]");
     if (!b || b.dataset.filter === filter) return;
-    filter = b.dataset.filter;
-    renderCards(true);
+    filter = b.dataset.filter; cur = 0; stopAuto(true);
+    renderAll(true, false);
   });
 
-  function update() {
-    const max = track.scrollWidth - track.clientWidth;
-    const ratio = Math.max(track.clientWidth / Math.max(track.scrollWidth, 1), 0.12);
-    const pos = max > 0 ? track.scrollLeft / max : 0;
-    if (bar) { bar.style.width = ratio * 100 + "%"; bar.style.transform = `translateX(${pos * (100 / ratio - 100)}%)`; }
-    if (prev) prev.disabled = track.scrollLeft < 8;
-    if (next) next.disabled = track.scrollLeft > max - 8;
+  listEl.addEventListener("click", (e) => { const b = e.target.closest(".psi"); if (b) go(+b.dataset.i, true); });
+  if (fine) {
+    listEl.addEventListener("pointerover", (e) => {
+      const b = e.target.closest(".psi");
+      if (!b || narrow.matches) return;
+      clearTimeout(hoverT);
+      hoverT = setTimeout(() => go(+b.dataset.i, true), 140);
+    });
+    listEl.addEventListener("pointerleave", () => clearTimeout(hoverT));
   }
-  const step = () => Math.min(track.clientWidth * 0.8, 640);
-  prev && prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }));
-  next && next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }));
-  track.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
+  listEl.addEventListener("keydown", (e) => {
+    const k = e.key;
+    let n = null;
+    if (k === "ArrowDown" || k === "ArrowRight") n = cur + 1;
+    else if (k === "ArrowUp" || k === "ArrowLeft") n = cur - 1;
+    else if (k === "Home") n = 0;
+    else if (k === "End") n = list.length - 1;
+    if (n === null) return;
+    e.preventDefault(); go(n, true);
+    const b = $(".psi.is-on", listEl); b && b.focus({ preventScroll: true });
+  });
 
-  // Glisser-déposer (souris) sans casser le clic
-  let down = false, startX = 0, startL = 0, moved = false;
-  track.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; startX = e.clientX; startL = track.scrollLeft; });
-  window.addEventListener("pointermove", (e) => {
-    if (!down) return;
-    const dx = e.clientX - startX;
-    if (Math.abs(dx) > 6) { moved = true; track.classList.add("is-drag"); }
-    if (moved) track.scrollLeft = startL - dx;
+  stage.addEventListener("click", (e) => {
+    const d = e.target.closest("[data-dir]");
+    if (d) { go(cur + +d.dataset.dir, true); return; }
+    if (e.target.closest("[data-open]") && list[cur]) open(list[cur].id);
   });
-  window.addEventListener("pointerup", () => { if (!down) return; down = false; setTimeout(() => track.classList.remove("is-drag"), 0); });
-  track.addEventListener("click", (e) => {
-    const a = e.target.closest("[data-project]");
-    if (!a) return;
-    e.preventDefault();
-    if (moved) { moved = false; return; }
-    open(a.dataset.project);
+  stage.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".dv--browser") && list[cur]) { e.preventDefault(); open(list[cur].id); }
   });
+
+  /* Parallaxe souris sur la scène */
+  stage.addEventListener("pointermove", (e) => {
+    if (!tilt || !parallaxOn || e.pointerType !== "mouse") return;
+    const r = stage.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+    tilt.ry(nx * 9); tilt.rx(-ny * 7);
+    tilt.ph.forEach((p) => { p.x(nx * (p.k ? -34 : -22)); p.y(ny * (p.k ? -22 : -16)); });
+  });
+  stage.addEventListener("pointerleave", () => {
+    if (!tilt) return;
+    tilt.ry(0); tilt.rx(0); tilt.ph.forEach((p) => { p.x(0); p.y(0); });
+  });
+  psEl.addEventListener("pointerenter", () => { if (auto && fine) auto.pause(); });
+  psEl.addEventListener("pointerleave", () => { if (auto && fine) auto.resume(); });
+
+  /* Révélation au scroll + pause hors écran */
+  renderAll(false, false);
+  if (!reduceMotion) gsap.set([...devEl.children, ...infoEl.children, bigEl], { opacity: 0 });
+  new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      inView = en.isIntersecting;
+      if (inView && !revealed) { revealed = true; enter(1); startAuto(); }
+      else if (inView) { auto ? auto.resume() : startAuto(); }
+      else if (auto) auto.pause();
+    });
+  }, { threshold: 0.35 }).observe(stage);
 
   /* ---------- Tiroir ---------- */
   const drawer = $(".drawer");
@@ -169,11 +291,9 @@
 
   /* ---------- Langue ---------- */
   document.addEventListener("ky:lang", () => {
-    renderCards(false);
+    renderAll(false, true);
     if (isOpen && currentId) { const p = DATA.find((x) => x.id === currentId); p && render(p); }
   });
-  renderCards(false);
-
   KY.loaderDone.then(() => {
     const m = location.hash.match(/^#projet-(.+)$/);
     if (m) setTimeout(() => open(m[1], false), 300);

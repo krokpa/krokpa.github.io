@@ -189,21 +189,23 @@
 
     <!-- ===== PROJETS ===== -->
     <section class="section projects" id="projets" aria-labelledby="t-projects">
-      <div class="wrap projects__layout">
-        <div class="projects__head">
-          <p class="eyebrow" data-i18n="p.eyebrow">Mes projets</p>
-          <h2 class="h-section" id="t-projects" data-i18n="p.title">Des solutions concrètes pour des besoins réels</h2>
-          <p class="lead" data-i18n="p.lead"></p>
-          <p class="mute" style="color:var(--muted);font-size:.85rem" data-i18n="p.hint">Faites glisser ou utilisez les flèches</p>
-        </div>
-        <div class="carousel">
-          <div class="pfilters" id="pfilters" role="tablist"></div>
-          <div class="carousel__track" id="project-list" tabindex="0" data-i18n-attr="aria-label:p.eyebrow" aria-label="Projets"></div>
-          <div class="carousel__arrows">
-            <button class="arrow arrow--prev" type="button" data-i18n-attr="aria-label:p.prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></button>
-            <button class="arrow arrow--next" type="button" data-i18n-attr="aria-label:p.next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></button>
+      <div class="wrap">
+        <div class="ps__head">
+          <div>
+            <p class="eyebrow" data-i18n="p.eyebrow">Mes projets</p>
+            <h2 class="h-section" id="t-projects" data-i18n="p.title">Des solutions concrètes pour des besoins réels</h2>
+            <p class="lead" data-i18n="p.lead"></p>
           </div>
-          <div class="carousel__bar" aria-hidden="true"><i></i></div>
+          <div class="pfilters" id="pfilters" role="group" data-i18n-attr="aria-label:p.eyebrow" aria-label="Filtres"></div>
+        </div>
+        <div class="ps" id="ps">
+          <ol class="ps__list" id="ps-list" role="tablist" aria-orientation="vertical" data-i18n-attr="aria-label:p.eyebrow" aria-label="Projets"></ol>
+          <div class="ps__stage" id="ps-stage" aria-live="polite">
+            <div class="ps__glow" aria-hidden="true"></div>
+            <span class="ps__big" id="ps-big" aria-hidden="true">01</span>
+            <div class="ps__devices" id="ps-devices"></div>
+            <div class="ps__info" id="ps-info"></div>
+          </div>
         </div>
       </div>
     </section>

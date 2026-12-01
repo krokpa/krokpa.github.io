@@ -1,12 +1,12 @@
 ﻿# CLAUDE.md — Portfolio de Krokpa Yao Yves-Roland
 
 Site statique (GitHub Pages, `krokpa.github.io`). **Aucun build** : HTML + CSS + JS vanilla, GSAP / ScrollTrigger / Lenis embarqués dans `assets/vendor/`.
-Maquette de référence fournie par l'utilisateur : `Portfolio développeur Full Stack moderne.png` (racine). **Ne pas s'en éloigner** : thème bleu nuit + orange, hero avec portrait, cartes projets blanches en carrousel, tuiles de technologies, bandeau de contact.
+Maquette de référence fournie par l'utilisateur : `Portfolio développeur Full Stack moderne.png` (racine). **Ne pas s'en éloigner** : thème bleu nuit + orange, hero avec portrait, section projets en « vitrine » (index + scène), tuiles de technologies, bandeau de contact.
 
 ## Direction artistique
 - Deux thèmes via `data-theme="dark|light"` sur `<html>` (tokens dans `assets/css/base.css`). Nuit par défaut (ou préférence système), choix mémorisé (`localStorage ky-theme`), appliqué avant le premier rendu par un script inline dans `<head>`. Bascule avec cercle révélateur (View Transitions si disponibles).
 - Couleurs : fond `#050b1f` / `#f3f6ff`, orange `#ff7a1a → #ff5200`, bleu `#3b86ff`. Typo : Poppins (titres), Inter (texte).
-- Animations (GSAP, `transform` + `opacity`) : loader avec rideau orange, hero (lignes masquées, tracé SVG, cartes en verre flottantes, parallaxe souris), compteurs, cartes qui montent, tuiles avec lueur suivant la souris, fil de l'expérience, tiroir projet, boutons magnétiques.
+- Animations (GSAP, `transform` + `opacity`) : loader avec rideau orange, hero (lignes masquées, tracé SVG, cartes en verre flottantes, parallaxe souris), compteurs, scène projet (entrée du navigateur/téléphones, parallaxe souris, rotation auto), tuiles avec lueur suivant la souris, fil de l'expérience, tiroir projet, boutons magnétiques.
 - Pas de curseur personnalisé (retiré à la demande de l'utilisateur).
 
 ## Langues (FR / EN)
@@ -23,7 +23,7 @@ assets/css/sections.css     hero, à propos, carrousel, tiroir, compétences, ex
 assets/js/i18n.js           dictionnaires FR/EN, rendu des listes, bascule langue + thème
 assets/js/core.js           Lenis, loader, menu, navigation active, progression → window.KY
 assets/js/sections.js       animations par section (ScrollTrigger)
-assets/js/projects.js       carrousel (glisser + flèches), tiroir détail, lightbox, lien profond #projet-<id>
+assets/js/projects.js       vitrine projets (index numéroté + scène navigateur/téléphones animée, rotation auto, parallaxe, filtres), tiroir détail, lightbox, lien profond #projet-<id>
 assets/js/data/projects.js  CONTENU bilingue des projets
 assets/img/tech/*.svg       icônes simple-icons (v11.14.0), colorées par CSS mask (--i, --c)
 assets/img/portfolio/*      captures des projets (voir « Captures » ci-dessous)
@@ -38,7 +38,7 @@ Les chemins d'icônes dans `--i:url(/assets/img/tech/…)` sont **absolus depuis
 - TransPro : section « Fonctionnalités » de la landing (la page contient des chiffres marketing non vérifiés : ne pas les afficher). Fixeo : maquettes du guide de style (personnes fictives).
 - Captures mobiles (champ `mobile` des projets, affichées en cadres de téléphone dans le tiroir) : Fixeo (appli Flutter sur émulateur Android + API locale, base `fixeo_demo`) et TransPro (appli Flutter sur une **copie** du dépôt repointée vers l'API locale, car l'original vise l'API de production ; comptes de démo, données fictives). Scolarys mobile n'a qu'un écran « Coming soon » : non capturé.
 - Filtres Tous / Web / Mobile / API : champ `platforms` de chaque projet dans `projects.js`.
-- KOLOS, Stransport, Bulbe, Locatys : captures plus anciennes de l'ancien portfolio.
+- KOLOS, Bulbe, Locatys : captures plus anciennes de l'ancien portfolio.
 - Le guide de style Fixeo est servi sans en-tête UTF-8 : le recharger via `fetch` + `TextDecoder` pour éviter les accents cassés.
 
 ## Règles de contenu
