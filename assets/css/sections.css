@@ -45,7 +45,7 @@
 @media (min-width: 900px) { .about__grid { grid-template-columns: 0.9fr 1.2fr; } }
 @media (min-width: 1180px) { .about__grid { grid-template-columns: 0.9fr 1.1fr 0.6fr; gap: 3rem; } }
 .about__photo { position: relative; border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 3.1; border: 1px solid var(--line); box-shadow: var(--shadow); }
-.about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; transition: transform 1.2s var(--ease); }
+.about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: transform 1.2s var(--ease); }
 .about__photo:hover img { transform: scale(1.05); }
 .about__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(5, 11, 31, 0.55)); pointer-events: none; }
 .about__text h2 { margin-bottom: 1.1rem; }
